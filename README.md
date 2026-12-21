@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Электрощит
 
-## Getting Started
+Веб-приложение для сборки электрического щита на DIN-рейке. Модули перетаскиваются на рейку, соединяются проводами и гребёнками, проверяются и выгружаются в спецификацию, кабельный журнал и печатный комплект.
 
-First, run the development server:
+Щиты хранятся в браузере. Сервер, база данных и переменные окружения не нужны.
+
+## Документы
+
+- [Описание проекта](docs/project.md) — состав щита, правила схемы, хранение и структура кода.
+- [Запуск на Timeweb](docs/deployment-timeweb.md) — публикация через App Platform из GitHub.
+- [Технический долг](TECH_DEBT.md) — отложенные чертежи и уже сделанные части.
+
+## Локальный запуск
+
+Нужен Node.js 20.9 или новее.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Приложение открывается на [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Проверка перед выкладкой:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+npm start
+```
 
-## Learn More
+## Что умеет приложение
 
-To learn more about Next.js, take a look at the following resources:
+- Ширина рейки от 5 до 24 модулей, от 1 до 6 реек. Окно расстановки совпадает с выбранной шириной.
+- Каталог из 84 чертежей: автоматы, УЗО, реле, контакторы, клеммы, шины и PE.
+- Модуль ставится перетаскиванием на свободный слот. Аппарат можно включить и выключить.
+- Провод выбирается с сечением и цветом. Провода проходят под корпусами модулей.
+- Гребёнка соединяет соседние автоматы одной рейки.
+- Проверка делится на ошибки и заметки. Сводка групп и однолинейная схема показывают путь до ввода или счётчика.
+- Проект сохраняется в файл и открывается как новый. Все проекты выгружаются одним архивом.
+- Печать показывает схему с проводниками, журнал и замечания. Спецификация считает длину проводников в метрах с запасом.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Хранение
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Проекты лежат в `localStorage` браузера, ключ `elektroshit-projects-v1`. Очистка данных сайта удаляет щиты, поэтому рабочий проект лучше сохранить файлом.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Чертежи модулей лежат в `public/modules`.
